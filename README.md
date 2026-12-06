@@ -5,7 +5,7 @@ Academic homepage at https://yangyang.ai/, based on the [Minimal Light](https://
 ## Update content
 
 - `data/profile.json`: biography, education, funding, honors, and academic service.
-- `data/publications.json`: paper titles, authors, venues, and verified links. Keep accepted papers explicitly marked as accepted. Optional `image` (a path under `/assets/img/`) and `image_alt` add a teaser under that entry.
+- `data/publications.json`: paper titles, authors, venues, and verified links. Keep accepted papers explicitly marked as accepted.
 - `scripts/homepage.html`: page structure.
 - `assets/css/homepage.css`: personal styling and responsive adjustments.
 

@@ -2,13 +2,11 @@
 """Build the static Minimal Light homepage using only Python's standard library."""
 import html
 import json
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 profile = json.loads((ROOT / 'data/profile.json').read_text())
 papers = json.loads((ROOT / 'data/publications.json').read_text())
-IMAGE_SRC = re.compile(r'^/assets/img/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:png|webp)$')
 
 def esc(value):
     return html.escape(str(value), quote=True)
@@ -21,42 +19,6 @@ def link(url, text, css=''):
 def entries(items):
     return '\n'.join(f'<li><span class="entry-date">{esc(i["date"])}</span><div><h3>{esc(i["title"])}</h3><p>{esc(i["detail"])}</p></div></li>' for i in items)
 
-def image_size(path):
-    data = path.read_bytes()
-    if data.startswith(b'\x89PNG\r\n\x1a\n') and data[12:16] == b'IHDR':
-        return int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')
-    if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
-        chunk = data[12:16]
-        if chunk == b'VP8X' and len(data) >= 30:
-            return 1 + int.from_bytes(data[24:27], 'little'), 1 + int.from_bytes(data[27:30], 'little')
-        if chunk == b'VP8L' and len(data) >= 25 and data[20] == 0x2F:
-            b0, b1, b2, b3 = data[21:25]
-            width = 1 + (((b1 & 0x3F) << 8) | b0)
-            height = 1 + (((b3 & 0x0F) << 10) | (b2 << 2) | ((b1 & 0xC0) >> 6))
-            return width, height
-        if chunk == b'VP8 ':
-            start = data.find(b'\x9d\x01\x2a', 20, 40)
-            if start >= 0 and start + 7 <= len(data):
-                width = int.from_bytes(data[start + 3:start + 5], 'little') & 0x3FFF
-                height = int.from_bytes(data[start + 5:start + 7], 'little') & 0x3FFF
-                return width, height
-    raise ValueError(f'Cannot read image dimensions: {path}')
-
-def teaser(p):
-    src = p.get('image')
-    if not src:
-        return ''
-    if not isinstance(src, str) or not IMAGE_SRC.fullmatch(src):
-        raise ValueError(f'Unsupported teaser image: {src}')
-    path = ROOT / src.lstrip('/')
-    if not path.is_file():
-        raise ValueError(f'Missing teaser image: {src}')
-    alt = p.get('image_alt')
-    if not isinstance(alt, str) or not alt.strip():
-        raise ValueError(f'Teaser image needs image_alt: {p["title"]}')
-    width, height = image_size(path)
-    return f'<figure class="paper-teaser"><img src="{esc(src)}" alt="{esc(alt)}" width="{width}" height="{height}"></figure>'
-
 def publication(p):
     authors = []
     for name in p['authors']:
@@ -67,8 +29,7 @@ def publication(p):
     title = link(p['url'], esc(p['title'])) if p.get('url') else esc(p['title'])
     links = ' '.join(link(u, esc(label), 'paper-link') for label, u in p.get('links', {}).items() if u)
     status = ' <span class="accepted">Accepted</span>' if p.get('status') == 'accepted' else ''
-    links_html = f'<div class="paper-links">{links}</div>' if links else ''
-    return f'''<li class="publication"><div class="venue-label">{esc(p['short_venue'])}</div><div class="paper-body"><h3>{title}</h3><p class="authors">{', '.join(authors)}</p><p class="venue">{esc(p['venue'])}, {esc(p['year'])}.{status}</p>{links_html}{teaser(p)}</div></li>'''
+    return f'''<li class="publication"><div class="venue-label">{esc(p['short_venue'])}</div><div class="paper-body"><h3>{title}</h3><p class="authors">{', '.join(authors)}</p><p class="venue">{esc(p['venue'])}, {esc(p['year'])}.{status}</p><div class="paper-links">{links}</div></div></li>'''
 
 groups = []
 for year in sorted({p['year'] for p in papers}, reverse=True):

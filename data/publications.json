@@ -12,9 +12,7 @@
     "url": null,
     "links": {},
     "status": "accepted",
-    "equal_contribution": [],
-    "image": "/assets/img/dageo-fig1.webp",
-    "image_alt": "Comparison of conventional global rule-based generative engine optimization and document-adaptive GEO. The conventional side applies one shared rule and summary feedback to policy documents, clinical guidelines, and research articles, and does not rewrite every passage successfully. The document-adaptive side maps each source through a contribution-aware semantic coordinate into a contribution space, then rewrites it at the document level; key findings, safety mechanisms, and the direct answer are marked successfully rewritten."
+    "equal_contribution": []
   },
   {
     "title": "Hierarchical Token Learning with Discriminative Training for Generative Text-to-Image Retrieval",
