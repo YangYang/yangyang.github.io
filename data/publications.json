@@ -1,5 +1,22 @@
 [
   {
+    "title": "DAGEO: Document-Adaptive Generative Engine Optimization",
+    "authors": [
+      "Yang Yang",
+      "Wenhui Cong",
+      "Huaiwen Zhang"
+    ],
+    "year": 2027,
+    "short_venue": "AAAI",
+    "venue": "AAAI Conference on Artificial Intelligence (AAAI)",
+    "url": null,
+    "links": {},
+    "status": "accepted",
+    "equal_contribution": [],
+    "image": "/assets/img/dageo-fig1.webp",
+    "image_alt": "Comparison of conventional global rule-based generative engine optimization and document-adaptive GEO. The conventional side applies one shared rule and summary feedback to policy documents, clinical guidelines, and research articles, and does not rewrite every passage successfully. The document-adaptive side maps each source through a contribution-aware semantic coordinate into a contribution space, then rewrites it at the document level; key findings, safety mechanisms, and the direct answer are marked successfully rewritten."
+  },
+  {
     "title": "Hierarchical Token Learning with Discriminative Training for Generative Text-to-Image Retrieval",
     "authors": [
       "Yang Yang",
@@ -9,11 +26,12 @@
     "year": 2026,
     "short_venue": "ACM MM",
     "venue": "ACM Multimedia (ACM MM)",
-    "url": null,
+    "url": "https://doi.org/10.1145/3767308.3836119",
     "links": {
+      "Paper": "https://doi.org/10.1145/3767308.3836119",
       "Announcement": "https://st.imu.edu.cn/info/1091/9328.htm"
     },
-    "status": "accepted",
+    "status": "published",
     "equal_contribution": []
   },
   {
@@ -26,11 +44,13 @@
     "year": 2026,
     "short_venue": "ACM MM",
     "venue": "ACM Multimedia (ACM MM)",
-    "url": null,
+    "url": "https://doi.org/10.1145/3767308.3836121",
     "links": {
+      "Paper": "https://doi.org/10.1145/3767308.3836121",
+      "Code": "https://github.com/YYYYXL1004/CAGRec",
       "Announcement": "https://st.imu.edu.cn/info/1091/9328.htm"
     },
-    "status": "accepted",
+    "status": "published",
     "equal_contribution": [
       "Xianglin Yao",
       "Yang Yang"
@@ -46,11 +66,12 @@
     "year": 2026,
     "short_venue": "ACM MM",
     "venue": "ACM Multimedia (ACM MM)",
-    "url": null,
+    "url": "https://doi.org/10.1145/3767308.3836095",
     "links": {
+      "Paper": "https://doi.org/10.1145/3767308.3836095",
       "Announcement": "https://st.imu.edu.cn/info/1091/9328.htm"
     },
-    "status": "accepted",
+    "status": "published",
     "equal_contribution": [
       "Yuxin Wang",
       "Yang Yang"
