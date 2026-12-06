@@ -27,7 +27,7 @@
     "url": "https://doi.org/10.1145/3767308.3836119",
     "links": {
       "Paper": "https://doi.org/10.1145/3767308.3836119",
-      "Announcement": "https://st.imu.edu.cn/info/1091/9328.htm"
+      "PDF": "https://dl.acm.org/doi/pdf/10.1145/3767308.3836119"
     },
     "status": "published",
     "equal_contribution": []
@@ -45,8 +45,7 @@
     "url": "https://doi.org/10.1145/3767308.3836121",
     "links": {
       "Paper": "https://doi.org/10.1145/3767308.3836121",
-      "Code": "https://github.com/YYYYXL1004/CAGRec",
-      "Announcement": "https://st.imu.edu.cn/info/1091/9328.htm"
+      "PDF": "https://dl.acm.org/doi/pdf/10.1145/3767308.3836121"
     },
     "status": "published",
     "equal_contribution": [
@@ -67,7 +66,7 @@
     "url": "https://doi.org/10.1145/3767308.3836095",
     "links": {
       "Paper": "https://doi.org/10.1145/3767308.3836095",
-      "Announcement": "https://st.imu.edu.cn/info/1091/9328.htm"
+      "PDF": "https://dl.acm.org/doi/pdf/10.1145/3767308.3836095"
     },
     "status": "published",
     "equal_contribution": [
@@ -88,8 +87,7 @@
     "url": "https://aclanthology.org/2026.findings-acl.1274/",
     "links": {
       "Paper": "https://aclanthology.org/2026.findings-acl.1274/",
-      "PDF": "https://aclanthology.org/2026.findings-acl.1274.pdf",
-      "Code": "https://github.com/VFCenter/CSI"
+      "PDF": "https://aclanthology.org/2026.findings-acl.1274.pdf"
     },
     "status": "published",
     "equal_contribution": [
@@ -111,8 +109,7 @@
     "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)",
     "url": "https://doi.org/10.1109/TPAMI.2025.3550526",
     "links": {
-      "Paper": "https://doi.org/10.1109/TPAMI.2025.3550526",
-      "Code": "https://github.com/openimmc/ascmr"
+      "Paper": "https://doi.org/10.1109/TPAMI.2025.3550526"
     },
     "status": "published",
     "equal_contribution": [
@@ -172,8 +169,7 @@
     "venue": "The ACM Web Conference (WWW)",
     "url": "https://doi.org/10.1145/3589334.3645443",
     "links": {
-      "Paper": "https://doi.org/10.1145/3589334.3645443",
-      "Code": "https://github.com/social-rumors/T3RD"
+      "Paper": "https://doi.org/10.1145/3589334.3645443"
     },
     "status": "published",
     "equal_contribution": []
