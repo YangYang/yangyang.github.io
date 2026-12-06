@@ -45,6 +45,8 @@ p { margin: 0 0 16px; }
 .accepted { font-style: normal; color: var(--link); font-size: 12px; margin-left: 5px; }
 sup { font-size: 10px; }
 .paper-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+.paper-teaser { margin: 12px 0 0; }
+.paper-teaser img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
 .paper-link { display: inline-block; color: var(--link); border: 1px solid var(--line); border-radius: 3px; padding: 1px 8px; font-family: Arial, sans-serif; font-size: 12px; line-height: 1.7; }
 .paper-link:hover { border-color: var(--link); text-decoration: none; }
 .cv-list { list-style: none; padding: 0; margin: 0; }
